@@ -1,0 +1,23 @@
+[package]
+# `den` is another crate on crates.io; the library is still `den`.
+name = "mcp-den"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+description = "The MCP stdio layer for small hand-written tools-only servers: both protocol eras (initialize and 2026-07-28), cancellation, panic safety"
+license = "MIT"
+repository = "https://github.com/RedFoxxo/den"
+readme = "README.md"
+keywords = ["mcp", "mcp-server", "stdio", "json-rpc", "ai"]
+categories = ["network-programming", "asynchronous"]
+include = ["/src/**", "/Cargo.toml", "/README.md", "/CHANGELOG.md", "/LICENSE"]
+
+[lib]
+name = "den"
+
+[dependencies]
+serde_json = "1"
+tokio = { version = "1.41", features = ["rt", "macros", "io-std", "io-util", "sync"] }
+
+[dev-dependencies]
+tokio = { version = "1.41", features = ["rt-multi-thread", "time"] }
